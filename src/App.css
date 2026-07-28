@@ -39,7 +39,7 @@ body {
 
 input, select, textarea, button {
   font-family: inherit;
-  font-size: inherit;
+  font-size: 16px;
   color: var(--text);
 }
 

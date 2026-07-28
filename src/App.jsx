@@ -4,7 +4,7 @@ import FilterBar from './components/FilterBar';
 import ItemCard from './components/ItemCard';
 import ItemForm from './components/ItemForm';
 
-const CATEGORIES = ['大型家具家電', '生活必須', '之後再買'];
+const CATEGORIES = ['大型家具家電', '小型家電', '消耗品', '生活用品', '之後再買'];
 const STATUSES = ['未買', '已買'];
 
 export default function App() {
@@ -52,20 +52,26 @@ export default function App() {
   const handleSave = async (form) => {
     const payload = sanitize(form);
     if (editingItem) {
-      const { data, error } = await supabase
+      setItems((prev) =>
+        prev.map((i) => (i.id === editingItem.id ? { ...i, ...payload } : i))
+      );
+      setFormOpen(false);
+      setEditingItem(null);
+      const { error } = await supabase
         .from('items')
         .update({ ...payload, updated_at: new Date() })
-        .eq('id', editingItem.id)
-        .select();
-      if (error) { alert('更新失敗: ' + error.message); return; }
-      if (data) setItems((prev) => prev.map((i) => (i.id === editingItem.id ? data[0] : i)));
+        .eq('id', editingItem.id);
+      if (error) {
+        alert('更新失敗: ' + error.message);
+        fetchItems();
+      }
     } else {
       const { data, error } = await supabase.from('items').insert(payload).select();
       if (error) { alert('新增失敗: ' + error.message); return; }
       if (data) setItems((prev) => [data[0], ...prev]);
+      setFormOpen(false);
+      setEditingItem(null);
     }
-    setFormOpen(false);
-    setEditingItem(null);
   };
 
   const handleDelete = async (id) => {
