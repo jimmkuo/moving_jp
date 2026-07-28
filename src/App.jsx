@@ -42,16 +42,26 @@ export default function App() {
     await supabase.from('items').update({ status: next }).eq('id', item.id);
   };
 
+  const sanitize = (form) => ({
+    ...form,
+    length_cm: form.length_cm === '' ? null : form.length_cm,
+    width_cm: form.width_cm === '' ? null : form.width_cm,
+    height_cm: form.height_cm === '' ? null : form.height_cm,
+  });
+
   const handleSave = async (form) => {
+    const payload = sanitize(form);
     if (editingItem) {
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('items')
-        .update({ ...form, updated_at: new Date() })
+        .update({ ...payload, updated_at: new Date() })
         .eq('id', editingItem.id)
         .select();
+      if (error) { alert('更新失敗: ' + error.message); return; }
       if (data) setItems((prev) => prev.map((i) => (i.id === editingItem.id ? data[0] : i)));
     } else {
-      const { data } = await supabase.from('items').insert(form).select();
+      const { data, error } = await supabase.from('items').insert(payload).select();
+      if (error) { alert('新增失敗: ' + error.message); return; }
       if (data) setItems((prev) => [data[0], ...prev]);
     }
     setFormOpen(false);
