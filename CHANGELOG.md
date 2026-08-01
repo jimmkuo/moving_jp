@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026-07-28 - Phase 1: Foundation + Frontend + Infrastructure
+## `2026-07-28 12:00` - Phase 1: Foundation + Frontend + Infrastructure
 
 ### Planning & Research
 - Background: Hong Kong to Japan move, furniture/appliance shopping list
@@ -42,3 +42,27 @@
 ### AGENTS.md
 - housekeep rule added: commit locally, ask permission before push/deploy
 - Installed tools documented: GitHub CLI, Vercel CLI, Node.js
+
+## `2026-07-28 16:00` - Phase 2: Categories Refactor + Bugfixes
+
+### Categories
+- Renamed `生活必須` → `消耗品`
+- Added `小型家電`, `生活用品`
+- Updated CHECK constraint in migration
+- Seed data updated to match new categories
+
+### Bugfixes
+- Edit save changed to optimistic update (immediate UI update, background sync)
+- iOS Safari input zoom fixed (font-size: 16px on all form elements)
+
+### Housekeeping
+- Migration file renamed to `001-migration.sql` with prefix
+- Desktop shortcut created at `Desktop/migration/moving_jp_supabase.lnk`
+- AGENTS.md: added migration rule, changelog rule (date+time per block), housekeep push/deploy permission rule
+
+## `2026-08-01 15:52` - Fix: Category Select Invalid Default
+
+### Bugfix
+- Fixed `新增失敗: violates check constraint "items_category_check"` on new item creation
+- Root cause: ItemForm defaulted category to `生活必須` which no longer exists in the CHECK constraint (renamed to `消耗品` in migration)
+- Fix: default category now empty, select has a disabled placeholder option `請選擇以下` with `required`, forcing a valid category choice

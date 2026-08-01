@@ -3,7 +3,7 @@ import { useState } from 'react';
 export default function ItemForm({ item, categories, onSave, onClose }) {
   const [form, setForm] = useState({
     name: item?.name || '',
-    category: item?.category || '生活必須',
+    category: item?.category || '',
     price: item?.price || '',
     url: item?.url || '',
     length_cm: item?.length_cm || '',
@@ -41,7 +41,8 @@ export default function ItemForm({ item, categories, onSave, onClose }) {
 
         <label>
           分類
-          <select name="category" value={form.category} onChange={handleChange}>
+          <select name="category" value={form.category} onChange={handleChange} required>
+            <option value="" disabled>請選擇以下</option>
             {categories.map((c) => (
               <option key={c} value={c}>{c}</option>
             ))}
