@@ -1,5 +1,23 @@
 # Changelog
 
+## `2026-08-05 15:05` - Implementation: 抵日待辦事項清單
+
+### Database
+- New `todos` table: id, name, completed, due_date, due_time, sort_order, notes, timestamps
+- Migration: supabase/002-todos.sql
+- RLS policies: public select/insert/update/delete (same as items)
+- GRANT SELECT, INSERT, UPDATE, DELETE ON todos TO anon
+- Seed script: scripts/seed-todos.js (25 items, 6 phases, based on arrival date 8/22)
+
+### Frontend
+- New pages: HomePage, ShoppingPage (extracted from App), TodoList, TodoItem, TodoForm
+- App.jsx refactored with state-based routing (home/list/todos)
+- TodoList: chronological flat list sorted by due_date → due_time → sort_order
+- TodoItem: checkbox toggle, expand/collapse for notes, optimistic update
+- TodoForm: modal with name, date (native picker), time (native picker), notes
+- CSS: home-page, todo-list, todo-item, todo-row, datetime-row styles
+- 0 new dependencies (pure React + Vite + Supabase)
+
 ## `2026-08-05 14:23` - Design: 抵日待辦事項清單（Todo Checklist）
 
 ### Design
