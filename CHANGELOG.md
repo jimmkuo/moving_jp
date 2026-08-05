@@ -1,5 +1,14 @@
 # Changelog
 
+## `2026-08-05 16:04` - Code Review Fixes (Final Review)
+
+### Bugfixes
+- TodoList: sanitize empty due_date/due_time '' → null before insert/update (matches ShoppingPage pattern), fixing failed add when date left blank
+- TodoList: edit-path update now checks error (alert + fetchTodos), no more silent UI/DB desync
+- TodoList: sort order aligned with spec — due_date ASC → due_time ASC NULLS LAST → sort_order ASC → created_at ASC (no-time items go last within their day)
+- TodoList: newly added item placed in correct chronological position via compareTodos client-side sort (matches server order chain)
+- Build verified: PASSED (78 modules)
+
 ## `2026-08-05 15:05` - Implementation: 抵日待辦事項清單
 
 ### Database
