@@ -1,5 +1,17 @@
 # Changelog
 
+## `2026-08-05 14:23` - Design: 抵日待辦事項清單（Todo Checklist）
+
+### Design
+- New design spec: docs/specs/2026-08-05-todo-checklist-design.md
+- 新增兩個頁面：HomePage（2 按鈕導航）+ 抵日待辦清單（日期排序 checklist）
+- 導航採用 state-based 切換，無新依賴（不用 react-router）
+- New `todos` table: name, completed, due_date, due_time, sort_order, notes, timestamps
+- RLS 全放行（同 items 表），靠網址保密
+- Native HTML date/time picker（無第三方 library）
+- 種子資料 ~25 筆，以抵達日 8/22 為基準推算 6 階段日期
+- 已確認 UI 設計（HomePage / TodoList / TodoItem / TodoForm）
+
 ## `2026-07-28 12:00` - Phase 1: Foundation + Frontend + Infrastructure
 
 ### Planning & Research
