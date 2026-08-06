@@ -70,9 +70,13 @@ export default function ShoppingPage({ onBack }) {
     const newFiltered = arrayMove(filtered, oldIndex, newIndex);
     const reordered = mergeReorder(items, newFiltered.map((i) => i.id));
     setItems(reordered);
-    const { error } = await supabase
-      .from('items')
-      .upsert(reordered.map((item, i) => ({ id: item.id, sort_order: i })));
+    const { error } = await Promise.all(
+      reordered.map((item, i) =>
+        supabase.from('items')
+          .update({ sort_order: i })
+          .eq('id', item.id)
+      )
+    ).then((results) => results.find((r) => r.error) || { error: null });
     if (error) {
       alert('排序儲存失敗: ' + error.message);
       fetchItems();
