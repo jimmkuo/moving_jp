@@ -33,6 +33,7 @@ export default function TodoList({ onBack }) {
     ...form,
     due_date: form.due_date === '' ? null : form.due_date,
     due_time: form.due_time === '' ? null : form.due_time,
+    map_url: form.map_url === '' ? null : form.map_url,
   });
 
   const compareTodos = (a, b) => {

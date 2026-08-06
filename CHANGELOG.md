@@ -1,5 +1,19 @@
 # Changelog
 
+## `2026-08-06 15:24` - Implementation: Todo List Location 屬性
+
+### Database
+- New columns on `todos`: location (TEXT NOT NULL DEFAULT '未指定'), map_url (TEXT, nullable)
+- Migration: supabase/003-todos-location.sql
+- Existing 25 rows auto-fill location = '未指定'
+
+### Frontend
+- TodoForm: new location input (required) + map_url input (optional), above datetime row
+- TodoItem: expanded detail shows 地點 row + 開啟 Google Maps button (target=_blank) when map_url present
+- TodoList: sanitize map_url '' → null (same pattern as due_date/due_time)
+- CSS: .btn-map style (accent border, accent-dim bg)
+- 0 new dependencies
+
 ## `2026-08-05 16:04` - Code Review Fixes (Final Review)
 
 ### Bugfixes

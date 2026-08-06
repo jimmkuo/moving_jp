@@ -3,6 +3,8 @@ import { useState } from 'react';
 export default function TodoForm({ item, onSave, onClose }) {
   const [form, setForm] = useState({
     name: item?.name || '',
+    location: item?.location || '',
+    map_url: item?.map_url || '',
     due_date: item?.due_date || '',
     due_time: item?.due_time || '',
     notes: item?.notes || '',
@@ -30,6 +32,16 @@ export default function TodoForm({ item, onSave, onClose }) {
         <label>
           名稱 <span className="required">*</span>
           <input name="name" value={form.name} onChange={handleChange} required autoFocus />
+        </label>
+
+        <label>
+          地點 <span className="required">*</span>
+          <input name="location" value={form.location} onChange={handleChange} required placeholder="如：渋谷区役所 3F" />
+        </label>
+
+        <label>
+          Google Maps 連結（選填）
+          <input name="map_url" value={form.map_url} onChange={handleChange} placeholder="https://maps.google.com/..." />
         </label>
 
         <div className="datetime-row">

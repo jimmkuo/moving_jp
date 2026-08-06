@@ -22,6 +22,20 @@ export default function TodoItem({ item, onToggle, onEdit, onDelete }) {
 
       {expanded && (
         <div className="todo-detail">
+          {item.location && (
+            <div className="detail-row">
+              <span className="label">地點</span>
+              <span>{item.location}</span>
+            </div>
+          )}
+          {item.map_url && (
+            <div className="detail-row">
+              <span className="label">地圖</span>
+              <a className="btn-map" href={item.map_url} target="_blank" rel="noopener noreferrer">
+                開啟 Google Maps
+              </a>
+            </div>
+          )}
           {item.notes && (
             <div className="detail-row">
               <span className="label">備註</span>
