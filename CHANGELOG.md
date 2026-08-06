@@ -1,5 +1,25 @@
 # Changelog
 
+## `2026-08-06 15:49` - Implementation: 購物清單拖曳排序
+
+### Database
+- New column on `items`: sort_order (INTEGER DEFAULT 0, global sequence)
+- Migration: supabase/004-items-sort-order.sql
+- Existing 43 rows numbered by created_at ASC (1..N)
+
+### Dependencies
+- Added @dnd-kit/core 6.3.1, @dnd-kit/sortable 10.0.0, @dnd-kit/utilities 3.2.2 (~10KB gzip)
+
+### Frontend
+- New component: SortableItemCard (wraps ItemCard with useSortable, drag handle ⠿)
+- ItemCard: new dragHandle + style props (row renders handle left of checkbox)
+- ShoppingPage: DndContext + SortableContext integration, sensors (desktop/touch, distance 8px)
+- handleDragEnd: arrayMove + mergeReorder (hidden items keep their slots), upsert all sort_orders
+- fetchItems: order by sort_order ASC (was created_at DESC)
+- New item: sort_order = items.length (appends to end)
+- CSS: .drag-handle style (grab cursor, touch-action none)
+- 3 new dependencies (dnd-kit family)
+
 ## `2026-08-06 15:24` - Implementation: Todo List Location 屬性
 
 ### Database
