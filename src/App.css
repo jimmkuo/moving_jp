@@ -588,3 +588,18 @@ label textarea:focus {
   background: var(--accent);
   color: #111;
 }
+
+/* ── Drag handle (sortable) ── */
+.drag-handle {
+  cursor: grab;
+  touch-action: none;
+  color: var(--text-muted);
+  padding: 4px 6px;
+  font-size: 1rem;
+  user-select: none;
+  -webkit-user-select: none;
+  flex-shrink: 0;
+}
+.drag-handle:active {
+  cursor: grabbing;
+}

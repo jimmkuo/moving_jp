@@ -1,12 +1,13 @@
 import { useState } from 'react';
 
-export default function ItemCard({ item, onToggle, onEdit, onDelete }) {
+export default function ItemCard({ item, onToggle, onEdit, onDelete, dragHandle, style }) {
   const [expanded, setExpanded] = useState(false);
   const bought = item.status === '已買';
 
   return (
-    <li className={`item-card ${bought ? 'bought' : ''}`}>
+    <li className={`item-card ${bought ? 'bought' : ''}`} style={style}>
       <div className="item-row" onClick={() => setExpanded(!expanded)}>
+        {dragHandle}
         <input
           type="checkbox"
           checked={bought}
