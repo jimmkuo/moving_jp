@@ -1,5 +1,14 @@
 # Changelog
 
+## `2026-08-06 16:15` - Bugfix: Drag Sort Save Error + README Update
+
+### Bugfixes
+- ShoppingPage: drag sort save replaced `upsert` with per-item `.update({ sort_order })` — upsert's INSERT path triggered `null value in column "name" of relation "items" violates not-null constraint`; per-item update only touches sort_order
+- Build verified: PASSED (84 modules)
+
+### Docs
+- README: added drag sort feature note, sort_order column in items schema, location/map_url columns in todos schema, migrations list updated (001-004)
+
 ## `2026-08-06 15:49` - Implementation: 購物清單拖曳排序
 
 ### Database
