@@ -105,7 +105,7 @@ export default function ShoppingPage({ onBack }) {
     } else {
       const { data, error } = await supabase.from('items').insert({ ...payload, sort_order: items.length }).select();
       if (error) { alert('新增失敗: ' + error.message); return; }
-      if (data) setItems((prev) => [data[0], ...prev]);
+      if (data) setItems((prev) => [...prev, data[0]]);
       setFormOpen(false);
       setEditingItem(null);
     }
