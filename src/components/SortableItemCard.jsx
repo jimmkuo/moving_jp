@@ -20,6 +20,7 @@ export default function SortableItemCard({ item, onToggle, onEdit, onDelete }) {
       onEdit={onEdit}
       onDelete={onDelete}
       style={style}
+      nodeRef={setNodeRef}
       dragHandle={
         <span
           className="drag-handle"
