@@ -11,6 +11,7 @@
 - 狀態篩選：全部 / 未買 / 已買
 - 新增/編輯/刪除項目，記錄價格、購買連結、尺寸（長寬高）、備註
 - 卡片式列表，可展開詳細資訊，勾選即標記已購買（optimistic update）
+- 拖曳把手（⠿）隨時調整排列順序，儲存後跨裝置同步
 - 種子資料 43 筆日本一人暮らし必備清單
 
 ### 抵日待辦清單（Todo Checklist）
@@ -39,6 +40,7 @@
 | price | TEXT | 價格 |
 | length_cm / width_cm / height_cm | NUMERIC | 尺寸（cm） |
 | comment | TEXT | 備註 |
+| sort_order | INTEGER | 拖曳排序鍵（全域序列） |
 | created_at / updated_at | TIMESTAMPTZ | 時間戳 |
 
 ### `todos` — 抵日待辦
@@ -51,9 +53,11 @@
 | due_time | TIME | 截止時間 |
 | sort_order | INTEGER | 同日內排序 |
 | notes | TEXT | 備註 |
+| location | TEXT | 辦事地點（必填） |
+| map_url | TEXT | Google Maps 連結（選填） |
 | created_at / updated_at | TIMESTAMPTZ | 時間戳 |
 
-Migrations 位於 `supabase/`（`001-migration.sql`、`002-todos.sql`），Seed scripts 位於 `scripts/`。
+Migrations 位於 `supabase/`（`001-migration.sql`、`002-todos.sql`、`003-todos-location.sql`、`004-items-sort-order.sql`），Seed scripts 位於 `scripts/`。
 
 ## 開發
 
