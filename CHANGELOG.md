@@ -1,5 +1,12 @@
 # Changelog
 
+## `2026-08-11 10:00` - UX: 備註欄限定垂直縮放
+
+### Frontend
+- App.css: `label textarea` 新增 `resize: vertical` — 購物清單與待辦清單的備註欄只能上下縮放，禁止左右拉寬而超出 modal（`max-width: 500px`）
+- 手機相容：modal 既有 `max-height: 90dvh; overflow-y: auto`，垂直拉高後自行捲動，不破版
+- Build verified: PASSED (84 modules)
+
 ## `2026-08-06 16:15` - Bugfix: Drag Sort Save Error + README Update
 
 ### Bugfixes

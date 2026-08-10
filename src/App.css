@@ -391,6 +391,10 @@ label textarea {
   color: var(--text);
 }
 
+label textarea {
+  resize: vertical;
+}
+
 label input:focus,
 label select:focus,
 label textarea:focus {
