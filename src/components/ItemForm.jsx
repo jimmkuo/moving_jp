@@ -1,9 +1,9 @@
 import { useState } from 'react';
 
-export default function ItemForm({ item, categories, onSave, onClose }) {
+export default function ItemForm({ item, categories, defaultCategory, onSave, onClose }) {
   const [form, setForm] = useState({
     name: item?.name || '',
-    category: item?.category || '',
+    category: item?.category || defaultCategory || '',
     price: item?.price || '',
     url: item?.url || '',
     length_cm: item?.length_cm || '',

@@ -175,6 +175,7 @@ export default function ShoppingPage({ onBack }) {
         <ItemForm
           item={editingItem}
           categories={CATEGORIES}
+          defaultCategory={activeCategory === '全部' ? '' : activeCategory}
           onSave={handleSave}
           onClose={() => { setFormOpen(false); setEditingItem(null); }}
         />
